@@ -345,7 +345,41 @@ I have not found a Maxima function for completing the square, but we can do it w
 
 \subsection{Trigonometric Substitution}
 
-Integrals with square-roots and squares can be solved via some trigonometric substitution. Let's start with B from the book
+Integrals with square-roots and squares can be solved via some trigonometric substitution.
+
+\paragraph{Problem A.} I was solving the following with a different substitution than the book. We start with
+
+\begin{equation*}
+    \int \sqrt{x^2 - a^2} dx
+\end{equation*}
+
+and substitute $x = a \cosh t$. We have $\cosh^2 x - \sinh^2 x = 1$ and this allows us to write the integrand as
+
+\begin{equation*}
+    \sqrt{x^2 - a^2} = \sqrt{a^2 \cosh^2 t - a^2} = a \sqrt{cosh^2 t - 1} = a \sinh t
+\end{equation*}
+
+With $dx / dt = a \sinh t$ the integral becomes
+
+\begin{equation*}
+    \int \sqrt{x^2 - a^2} dx = a^2 \int \sinh^2 t dt = \frac{a^2}{2} \int \cosh 2h - 1 dt = \frac{a^2}{4} \sinh 2t - \frac{a^2}{2}t
+\end{equation*}
+
+To get from $t$ back to $x$, we use $\sinh 2t = 2 \sinh t \cdot \cosh t$ and from above we have $\sinh t = \frac{\sqrt{x^2-a^2}}{a}$ and $\cosh t = x/a$. We also have $t = \acosh \frac{x}{a}$ and therefore the integral becomes
+
+\begin{equation*}
+    \int \sqrt{x^2 - a^2} dx = \frac{x \sqrt{x^2-a^2}}{2} - \frac{a^2}{2} \acosh \frac{x}{a} \qed
+\end{equation*}
+
+The reciprocal integrand is even simpler, we have
+
+\begin{equation*}
+    \int \frac{dx}{\sqrt{x^2 - a^2}} = \int \frac{a \sinh t dt}{a \sinh t} = \int dt = \acosh \frac{x}{a} \qed
+\end{equation*}
+
+
+\paragraph{Problem B.} We want to integrate
+
 \begin{equation*}
     \int \sqrt{a^2 - u^2} du
 \end{equation*}
@@ -380,7 +414,7 @@ Inserting all of this in the integral yields
     \int a \cos \theta \cdot a \cos \theta d\theta = a^2 \int \cos^2 \theta d\theta = \frac{a^2}{2} \int 1 + \cos 2 \theta d\theta = \frac{a^2}{2} \theta + \frac{a^2}{4} \sin 2 \theta
 \end{equation*}
 
-In order to continue with reverting the substitution, we have to get rid of the $2 \theta$ in the last expression; using $\sin 2 \theta = 2 \sin \theta \cdot \cos \theta$ and the relations from the example beginning, we obtain
+In order to continue with reverting the substitution, we have to get rid of the $2 \theta$ in the last expression; using $\sin 2 \theta = 2 \sin \theta \cdot \cos \theta$ and the relations from the beginning, we obtain
 
 \begin{equation*}
     \sin 2 \theta = 2 \sin \theta \cdot \cos \theta = 2 \frac{u}{a} \frac{\sqrt{a^2 - u^2}}{a} = 2 \frac{u \sqrt{a^2 - u^2}}{a^2}
@@ -410,21 +444,43 @@ With the same substitution as before ($u = a \sin \theta$), we have
     \int \frac{a \cos \theta d \theta}{a \cos \theta} = \int d\theta = \theta = a \arcsin \frac{u}{a} \qed
 \end{equation*}
 
-Slightly more involved is
+\paragraph{Problem C.} We want to integrate
+
+\begin{equation*}
+    \int \sqrt{x^2 + a^2} dx
+\end{equation*}
+
+With the substitution $x = a \sinh t$ we obtain $x^2 + a^2 = a^2 (\sinh^2 t + 1) = a^2 \cosh^2 t$. We also have $dx / dt = a \cosh t$ and therefore the integral becomes
+
+\begin{equation*}
+    \int \sqrt{x^2 + a^2} dx = \int a^2 \cosh^2 t dt = a^2 \int \cosh^2 t dt = a^2 \int \cosh 2t + 1 dt = \frac{a^2}{4} \sinh 2t + \frac{a^2}{2}t
+\end{equation*}
+
+Using the relations from before to get back to $x$'s, we obtain
+
+\begin{equation*}
+    \int \sqrt{x^2 + a^2} dx = \frac{x \sqrt{x^2 + a^2}}{2} + \frac{a^2}{2} \asinh \frac{x}{a} \qed
+\end{equation*}
+
+As before, the reciprocal integrand is much simpler,
+
+\begin{equation*}
+    \int \frac{dx}{\sqrt{x^2 + a^2}} = \int \frac{a \cosh t dt}{a \cosh t} = \int dt = \asinh \frac{x}{a} \qed
+\end{equation*}
+
+\paragraph{Example.} Slightly more involved is
 
 \begin{equation*}
     \int \frac{\sqrt{4 - x^2}}{x} dx
 \end{equation*}
 
-We substitute $x = 2 \sin \theta \rightarrow x^2 = 4 \sin^2 \theta$ and therefore $4 - x^2 = 4 - 4 \sin^2 \theta = 4 \cos^2 \theta$. We also have $du/d\theta = 2 \cos \theta \rightarrow dx = 2 \cos \theta d \theta$.
-
-Inserting this into the integral, we obtain
+We substitute $x = 2 \sin \theta \rightarrow x^2 = 4 \sin^2 \theta$ and therefore $4 - x^2 = 4 - 4 \sin^2 \theta = 4 \cos^2 \theta$. We also have $du/d\theta = 2 \cos \theta \rightarrow dx = 2 \cos \theta d \theta$. Inserting all this into the integral, we obtain
 
 \begin{equation*}
     \int \frac{2 \cos \theta}{2 \sin \theta} 2 \cos \theta d \theta = 2 \int \frac{\cos^2 \theta}{\sin \theta} d\theta = 2 \int \frac{1 - \sin^2 \theta}{\sin \theta} d\theta = 2 \int \frac{1}{\sin \theta} - \sin \theta d\theta
 \end{equation*}
 
-The second integral is trivial, the first one has "to be known"; we obtain
+The second integral is trivial, the first one has "to be known" (see $\tan x/2$ Substitution further below); we obtain
 
 \begin{equation*}
     \int \frac{\sqrt{4 - x^2}}{x} dx = \ln \left| \tan (\sin \theta) \right| + \cos \left(2 \sin \theta \right) = \ln \left| \tan \frac{x}{2} \right| + \cos x \qed
@@ -438,7 +494,63 @@ The plot of the function is below.
 \end{figure}
 
 
+\paragraph{Example 93.} The following integral combines completion of the square with the trigonometric substitutions from before; we have
 
+\begin{equation*}
+    \int \frac{dx}{\sqrt{x^2 + 6x - 72}} = \int \frac{dx}{\sqrt{(x + 3)^2 - 9^2}} = \int \frac{du}{\sqrt{u^2 - 9^2}} = \acosh \frac{u}{9} = \acosh \frac{x+3}{9} \qed
+\end{equation*}
+
+
+
+\subsection{$\tan x/2$ Substitution}
+
+The trick is as follows: We expand
+
+\begin{equation*}
+    \sin x = 2 \sin \frac{x}{2} \cdot \cos \frac{x}{2}, \quad \cos x = \cos^2 \frac{x}{2} - \sin^2 \frac{x}{2}
+\end{equation*}
+
+Next, we expand the terms by using $1 = \sin x^2 + \cos^2 x$ and obtain for $\sin x$
+
+\begin{equation*}
+    \sin x = 2 \frac{\sin \frac{x}{2} \cdot \cos \frac{x}{2}}{\sin^2 \frac{x}{2} + \cos^2 \frac{x}{2}} = 2 \frac{\sin \frac{x}{2} / \cos \frac{x}{2} }{\sin^2 \frac{x}{2} / \cos^2 \frac{x}{2} + 1} = 2 \frac{\tan \frac{x}{2}}{\tan^2 \frac{x}{2} + 1}
+\end{equation*}
+
+Now we make the substitution which gives the section its name, $t = \tan x/2$ and obtain
+
+\begin{equation*}
+    \sin x = \frac{2 t}{1 + t^2}
+\end{equation*}
+
+In a similar spirit, we can expand $\cos x$ as
+
+\begin{equation*}
+    \cos x = \frac{\sin^2 \frac{x}{2} - \cos^2 \frac{x}{2}}{\sin^2 \frac{x}{2} + \cos^2 \frac{x}{2}} = \frac{1 - \tan^2 \frac{x}{2} }{1 + \tan^2 \frac{x}{2} } = \frac{1 - t^2}{1 + t^2}
+\end{equation*}
+
+Finally, we can express $dt/dx$ as
+
+\begin{equation*}
+    \frac{dt}{dx} = \frac{1}{2} \left(1 + \tan^2 \frac{x}{2} \right) = \frac{1 + t^2}{2} \rightarrow dx = \frac{2}{1+t^2} dt
+\end{equation*}
+
+\paragraph{Example.} The substitution allows us to evaluate
+
+\begin{equation*}
+    \int \frac{1}{\sin x} dx = \int \frac{1+t^2}{t} \frac{2}{1+t^2} dt = 2 \int \frac{dt}{t} dt = 2 \ln |t| = 2 \ln |\tan \frac{x}{2}| 
+\end{equation*}
+
+In a similar manner, we can solve for
+
+\begin{equation*}
+    \int \frac{1}{\cos x} dx = \int \frac{1+t^2}{1-t^2} \frac{2}{1+t^2} dt = \int \frac{dt}{1-t^2} = \ln |\frac{1+t}{1-t}| = \ln |\frac{1 + \tan \frac{x}{2}}{1-\tan \frac{x}{2}}|
+\end{equation*}
+
+One more integral is also rather simple,
+
+\begin{equation*}
+    \int \frac{dx}{1 + \sin x} = \int \frac{1}{1 + \frac{2t}{1 + t^2}} \frac{2}{1 + t^2} dt = \int \frac{2 dt}{1 + t^2 + 2t} = 2 \int \frac{dt}{(t+1)^2} = - \frac{2}{u} = -\frac{2}{t+1} = - \frac{2}{1 + \tan \frac{x}{2}}
+\end{equation*}
 
 
 %%% Local Variables:
