@@ -441,7 +441,7 @@ Much simpler is the integral
 With the same substitution as before ($u = a \sin \theta$), we have
 
 \begin{equation*}
-    \int \frac{a \cos \theta d \theta}{a \cos \theta} = \int d\theta = \theta = a \arcsin \frac{u}{a} \qed
+    \int \frac{a \cos \theta d \theta}{a \cos \theta} = \int d\theta = \theta =  \arcsin \frac{u}{a} \qed
 \end{equation*}
 
 \paragraph{Problem C.} We want to integrate
@@ -500,6 +500,26 @@ The plot of the function is below.
     \int \frac{dx}{\sqrt{x^2 + 6x - 72}} = \int \frac{dx}{\sqrt{(x + 3)^2 - 9^2}} = \int \frac{du}{\sqrt{u^2 - 9^2}} = \acosh \frac{u}{9} = \acosh \frac{x+3}{9} \qed
 \end{equation*}
 
+\paragraph{Example 97.} The following integral can be solved using the substitution $u = \sin x$ which yields
+
+\begin{equation*}
+    \int \frac{\cos(x)}{\sqrt{1 + \sin^2 x}} dx = \int \frac{\cos(x)}{\sqrt{1 + u^2}} \frac{du}{\cos x} = \int \frac{du}{\sqrt{1 + u^2}} = \asinh u = \asinh(\sin x) \qed
+\end{equation*}
+
+
+\paragraph{Example 100.} Integration of
+
+\begin{equation*}
+    \int \frac{x}{\sqrt{16 - x^2}} dx
+\end{equation*}
+
+starts with the substitution $u = x^2$, $dx = du/2x$ and we obtain
+
+\begin{equation*}
+    \int \frac{x}{\sqrt{16 - x^4}} dx = \int \frac{x}{\sqrt{4^2 - x^4}} \frac{du}{2x} = \frac{1}{2} \int \frac{du}{\sqrt{4^2 - u^2}} = \frac{1}{2} \arcsin \frac{u}{4} = \frac{1}{2} \arcsin \frac{x^2}{4} \qed
+\end{equation*}
+
+
 
 
 \subsection{$\tan x/2$ Substitution}
@@ -537,20 +557,20 @@ Finally, we can express $dt/dx$ as
 \paragraph{Example.} The substitution allows us to evaluate
 
 \begin{equation*}
-    \int \frac{1}{\sin x} dx = \int \frac{1+t^2}{2t} \frac{2}{1+t^2} dt = \int \frac{dt}{t} dt = \ln |t| = \ln |\tan \frac{x}{2}| 
+    \int \frac{1}{\sin x} dx = \int \frac{1+t^2}{2t} \frac{2}{1+t^2} dt = \int \frac{dt}{t} dt = \ln |t| = \ln \left| \tan \frac{x}{2} \right| \qed
 \end{equation*}
 
-In a similar manner, we can solve for
+\paragraph{Example.} In a similar manner, we can solve for
 
 \begin{equation*}
-    \int \frac{1}{\cos x} dx = \int \frac{1+t^2}{1-t^2} \frac{2}{1+t^2} dt = \int \frac{dt}{1-t^2} = \ln |\frac{1+t}{1-t}| = \ln |\frac{1 + \tan \frac{x}{2}}{1-\tan \frac{x}{2}}|
+    \int \frac{1}{\cos x} dx = \int \frac{1+t^2}{1-t^2} \frac{2}{1+t^2} dt = \int \frac{dt}{1-t^2} = \ln \left| \frac{1+t}{1-t} \right| = \ln \left| \frac{1 + \tan \frac{x}{2}}{1-\tan \frac{x}{2}} \right| \qed
 \end{equation*}
 
-One more integral is also rather simple,
+\paragraph{Example.} One more integral is also rather simple,
 
-\begin{equation*}
-    \int \frac{dx}{1 + \sin x} = \int \frac{1}{1 + \frac{2t}{1 + t^2}} \frac{2}{1 + t^2} dt = \int \frac{2 dt}{1 + t^2 + 2t} = 2 \int \frac{dt}{(t+1)^2} = - \frac{2}{u} = -\frac{2}{t+1} = - \frac{2}{1 + \tan \frac{x}{2}}
-\end{equation*}
+\begin{align*}
+    \int \frac{dx}{1 + \sin x} &= \int \frac{1}{1 + \frac{2t}{1 + t^2}} \frac{2}{1 + t^2} dt = \int \frac{2 dt}{1 + t^2 + 2t} \\ &= 2 \int \frac{dt}{(t+1)^2} = - \frac{2}{u} = -\frac{2}{t+1} = - \frac{2}{1 + \tan \frac{x}{2}} \qed
+\end{align*}
 
 
 %%% Local Variables:
