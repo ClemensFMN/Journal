@@ -497,7 +497,7 @@ The plot of the function is below.
 \paragraph{Example 93.} The following integral combines completion of the square with the trigonometric substitutions from before; we have
 
 \begin{equation*}
-    \int \frac{dx}{\sqrt{x^2 + 6x - 72}} = \int \frac{dx}{\sqrt{(x + 3)^2 - 9^2}} = \int \frac{du}{\sqrt{u^2 - 9^2}} = \acosh \frac{u}{9} = \acosh \frac{x+3}{9} \qed
+    \int \frac{dx}{\sqrt{x^2 + 6x - 72}} = \int \frac{dx}{\sqrt{(x + 3)^2 - 9^2}} = \int \frac{du}{\sqrt{u^2 - 9^2}} = \acosh \frac{u}{9} = \acosh \left( \frac{x+3}{9} \right) \qed
 \end{equation*}
 
 \paragraph{Example 97.} The following integral can be solved using the substitution $u = \sin x$ which yields
@@ -506,17 +506,90 @@ The plot of the function is below.
     \int \frac{\cos(x)}{\sqrt{1 + \sin^2 x}} dx = \int \frac{\cos(x)}{\sqrt{1 + u^2}} \frac{du}{\cos x} = \int \frac{du}{\sqrt{1 + u^2}} = \asinh u = \asinh(\sin x) \qed
 \end{equation*}
 
+\paragraph{Example 98.} Let's start with a slightly simpler version,
+
+\begin{equation*}
+    \int \frac{dx}{x^2 \sqrt{x^2 - 1}}
+\end{equation*}
+
+We make a $x = \cosh t$ substitution and get $x^2 = \cosh^2t$. With $\cosh^2 t - \sinh^2 t = 1$ we obtain $\cosh^2t - 1 = \sinh^2 t = x^2 - 1$ and finally $\sqrt{x^2 - 1} = \sinh t$. With $dx / dt = \sinh t$ and so we can rewrite the integral as
+
+\begin{equation*}
+    \int \frac{dx}{x^2 \sqrt{x^2 - 1}} = \int \frac{\sinh t dt}{\cosh^2 t \cdot \sinh t} = \int \frac{dt}{\cosh^2 t} = \tanh t = \frac{\sinh t}{\cosh t} = \frac{\sqrt{x^2 - 1}}{x} \qed
+\end{equation*}
+
+The integral has "to be known" (which is an indication to move the integral to some cheatsheet); we can show it by differentiating
+
+\begin{equation*}
+    \frac{d \tanh x }{dx} = \frac{d \sinh x / \cosh x}{dx} = \frac{\cosh x \cosh x - \sinh x \sinh x}{\cosh^2 x} = \frac{1}{\cosh^2 x}
+\end{equation*}
+
+Now we are ready for the "real" Example 98; this additionally has some numbers in it,
+
+\begin{equation*}
+    \int \frac{dx}{x^2 \sqrt{9 x^2 - 25}} = \frac{1}{3} \int \frac{dx}{x^2 \sqrt{x^2 - 25/9}}
+\end{equation*}
+
+We make a similar substitution as before, $x = \frac{5}{3} \cosh t$ and arrive at $x^2 - 25/9 =25/9 \sinh^2 t$. With $dx/dt = 5/3 \sinh t$ we can rewrite the integral as
+
+\begin{equation*}
+    \frac{1}{3} \int \frac{dx}{x^2 \sqrt{x^2 - 25/9}} = \frac{1}{3} \int \frac{\frac{5}{3} \sinh t dt}{\frac{25}{9} \cosh^2 t \frac{5}{3} \sinh t} = \frac{3}{25} \int \frac{dt}{\cosh^2 t} = \frac{3}{25} \tanh t = \frac{3}{25} \frac{\sinh t}{\cosh t}
+\end{equation*}
+
+Inserting everything back is tediuous, but poses no new problems and we finally arrive at
+
+\begin{equation*}
+    \int \frac{dx}{x^2 \sqrt{9 x^2 - 25}} = \frac{\sqrt{9 x^2 - 25}}{25 x} \qed
+\end{equation*}
+
+
 
 \paragraph{Example 100.} Integration of
 
 \begin{equation*}
-    \int \frac{x}{\sqrt{16 - x^2}} dx
+    \int \frac{x}{\sqrt{16 - x^4}} dx
 \end{equation*}
 
 starts with the substitution $u = x^2$, $dx = du/2x$ and we obtain
 
 \begin{equation*}
     \int \frac{x}{\sqrt{16 - x^4}} dx = \int \frac{x}{\sqrt{4^2 - x^4}} \frac{du}{2x} = \frac{1}{2} \int \frac{du}{\sqrt{4^2 - u^2}} = \frac{1}{2} \arcsin \frac{u}{4} = \frac{1}{2} \arcsin \frac{x^2}{4} \qed
+\end{equation*}
+
+\paragraph{Example 104.} We consider
+
+\begin{equation*}
+    \int \frac{x dx}{\sqrt{x^2 + x + 1}}
+\end{equation*}
+
+We make an educated guess and complete the square as $x^2 + x + 1 = (x + \frac{1}{2})^2 + \frac{3}{4}$ to arrive at
+
+\begin{equation*}
+    \int \frac{x dx}{\sqrt{x^2 + x + 1}} = \int \frac{x dx}{\sqrt{(x + \frac{1}{2})^2 + \frac{3}{4}}}
+\end{equation*}
+
+We substitute $u = x + 1/2$ ($du = dx$), and arrive at
+
+\begin{equation*}
+    \int \frac{x du}{\sqrt{u^2 + \frac{3}{4}}} = \int \frac{u-\frac{1}{2}}{\sqrt{u^2 + \frac{3}{4}}} du = \int \frac{u}{\sqrt{u^2 + \frac{3}{4}}} du - \frac{1}{2} \int \frac{du}{\sqrt{u^2 + \frac{3}{4}}}
+\end{equation*}
+
+We can now solve the two integrals one-by-one. For the first one we use $v = u^2 + \frac{3}{4}$ and with $du = dv / (2u)$ we obtain
+
+\begin{equation*}
+    \int \frac{u}{\sqrt{u^2 + \frac{3}{4}}} du = \int \frac{u}{\sqrt{v}} \frac{dv}{2u} = \frac{1}{2} \int v^{-\frac{1}{2}} dv = v^{\frac{1}{2}} = \sqrt{u^2 + \frac{3}{4}} = \sqrt{(x + \frac{1}{2})^2 + \frac{3}{4}} = \sqrt{x^2 + x + 1}
+\end{equation*}
+
+The second integral has already been solved, we have
+
+\begin{equation*}
+    \int \frac{du}{\sqrt{u^2 + \frac{3}{4}}} = \int \frac{du}{\sqrt{u^2 + \left( \frac{\sqrt{3}}{2} \right)^2}} = \asinh \left( \frac{2u}{\sqrt{3}} \right) = \asinh \left( \frac{2x+1}{\sqrt{3}} \right)
+\end{equation*}
+
+Therefore, the whole integral becomes
+
+\begin{equation*}
+    \int \frac{x dx}{\sqrt{x^2 + x + 1}} = \sqrt{x^2 + x + 1} - \frac{1}{2} \asinh \left( \frac{2x+1}{\sqrt{3}} \right) \qed
 \end{equation*}
 
 
