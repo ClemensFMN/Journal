@@ -645,6 +645,77 @@ Finally, we can express $dt/dx$ as
     \int \frac{dx}{1 + \sin x} &= \int \frac{1}{1 + \frac{2t}{1 + t^2}} \frac{2}{1 + t^2} dt = \int \frac{2 dt}{1 + t^2 + 2t} \\ &= 2 \int \frac{dt}{(t+1)^2} = - \frac{2}{u} = -\frac{2}{t+1} = - \frac{2}{1 + \tan \frac{x}{2}} \qed
 \end{align*}
 
+ \subsection{Partial Fraction Decomposition (PFD)}
+
+\paragraph{Example 108.} We start easy with
+
+\begin{equation*}
+    \int \frac{8}{x^2 + 4x -12} dx
+\end{equation*}
+
+We can factor the denoninator according to $x^2 + 4x - 12 = (x-2)(x+6)$ and the PFD becomes
+
+\begin{equation*}
+    \int \frac{8}{x^2 + 4x -12} dx = \int \frac{8}{(x-2)(x+6)} dx = 8 \int \frac{A}{x-2}  + \frac{B}{x+6} dx 
+\end{equation*}
+
+In order to obtain the constants $A$ and $B$, we use th following approach,
+
+\begin{equation*}
+    \frac{8}{(x-2)(x+6)} = \frac{A}{x-2}  + \frac{B}{x+6} \rightarrow A(x+6) + B(x-2) = 1
+\end{equation*}
+
+We can solve this using two approaches, (i) is to get equations for $x^0$ and $x^1$ and obtain $A$ and $B$ from these, or (ii) we insert "special" values for $x$ as follows: We start with $x = -6$ which yields
+
+\begin{equation*}
+    x = -6 \rightarrow A \cdot 0 + -8 B = 1 \rightarrow B = - \frac{1}{8}
+\end{equation*}
+
+and in a similar spirit,
+
+\begin{equation*}
+    x = 2 \rightarrow 8 A + B \cdot 0 = 1 \rightarrow A = \frac{1}{8}
+\end{equation*}
+
+Combining this, we obtain
+
+\begin{equation*}
+    \int \frac{8}{x^2 + 4x -12} dx = \int  \frac{1}{x-2} - \frac{1}{x+6} dx = \ln |x+2| - \ln |x-6| = \ln \left| \frac{x-2}{x+6} \right| \qed
+\end{equation*}
+
+We can also use Maxima to obtain the PFD,
+
+\begin{verbatim}
+    (%i1)	partfrac(1/(x^2+4*x-12), x);
+    (%o1)	1/(8*(x-2))-1/(8*(x+6))
+\end{verbatim}
+
+\paragraph{Example 113.} The following example has a different nominator; however, we make the same PFD Ansatz as in the previous example.
+
+\begin{equation*}
+    \int \frac{5x+1}{x^2-x-2} dx = \int \frac{5x+1}{(x-2)(x+1)} dx = \int \frac{A}{x-2} + \frac{B}{x+1} dx
+\end{equation*}
+
+Writing down the equations yields
+
+\begin{equation*}
+    A(x+1) + B(x-2) = 5x+1
+\end{equation*}
+
+We use the same approach as before,
+
+\begin{align*}
+    x = 2 &\rightarrow 3 A = 11 \rightarrow A = \frac{11}{3} \\
+    x = -1 &\rightarrow -3B = -4 \rightarrow B = \frac{4}{3}
+\end{align*}
+
+We can expand the integral,
+
+\begin{equation*}
+    \int \frac{5x+1}{x^2-x-2} dx = \frac{1}{3} \int \frac{4}{x+1} + \frac{11}{x-2} dx = \frac{1}{3} \ln \left| (x+1)(x-2) \right|
+\end{equation*}
+
+
 
 %%% Local Variables:
 %%% mode: latex
