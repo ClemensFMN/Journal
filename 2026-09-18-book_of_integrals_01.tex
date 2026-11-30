@@ -715,6 +715,132 @@ We can expand the integral,
     \int \frac{5x+1}{x^2-x-2} dx = \frac{1}{3} \int \frac{4}{x+1} + \frac{11}{x-2} dx = \frac{1}{3} \ln \left| (x+1)(x-2) \right|
 \end{equation*}
 
+\subsection{The PUN Integral}
+
+where PUN stands for prepare for u-sub in numerator; basically, we manipulate the top so that it becomes the derivative of the bottom.
+
+The example from the book is (we cannot factor the bottom as it has no real roots)
+
+\begin{equation*}
+    \int \frac{2x + 3}{x^2 + 6x + 45} dx = \int \frac{2x + 6}{x^2 + 6x + 45} + \frac{3 - 6}{x^2 + 6x + 45} dx
+\end{equation*}
+
+Now we set $u = x^2 + 6x + 45 \rightarrow dx = du / (2x + 6)$ and can solve the first integral
+
+\begin{equation*}
+    \int \frac{du}{u} - 3 \frac{dx}{x^2 + 6x + 45} = \ln |x^2 + 6x + 45| - 3 \int \frac{du}{u^2 + 6}
+\end{equation*}
+
+where we have used completion of the square according to $x^2 + 6x + 45 = (x+3)^2 + 36 = u^2 + 6^2$ with substitution $u = x+3 \rightarrow du = dx$. We can solve the second integral and continue as 
+
+\begin{equation*}
+    \ln |x^2 + 6x + 45| - \frac{3}{6} \arctan \frac{x+3}{6} = \ln |x^2 + 6x + 45| - \frac{1}{2} \arctan \frac{x+3}{6} \qed
+\end{equation*}
+
+\paragraph{Example 157.} While the first substitution part is always nice and easy, the square completion part prduces nasty terms as in this example.
+
+\begin{equation*}
+    \int \frac{6x - 4}{3x^2 - 9x + 1} dx = \int \frac{6x - 9}{3x^2 - 9x + 1} + \frac{5}{3x^2 - 9x + 1} dx = \ln |3x^2 - 9x + 1| + \cdots \qed
+\end{equation*}
+
+\subsection{Integration by Parts}
+
+We start with the product rule of differentiation,
+
+\begin{equation*}
+    (u \cdot v)' = u' \cdot v + u \cdot v' \rightarrow u \cdot v' = (u \cdot v)' - u' \cdot v
+\end{equation*}
+
+Integrating both sides yields the integration by part formula,
+
+\begin{equation*}
+    \int u \cdot v' = u \cdot v - \int u' \cdot v
+\end{equation*}
+
+This method only makes sense when $v$ can be obtained (easily) from $v'$ and the resulting integral $\int u' \cdot v$ is simple(r).
+
+The standard example is
+
+\begin{equation*}
+    \int x e^{-x} dx = -x e^{-x} + \int 1 \cdot e^{-x} dx = -x e^{-x} - e^{-x} = - e^{-x} (1+x)
+\end{equation*}
+
+where we have set $u = x, v' = e^{-x}$, and therefore $u' = 1, v = -e^{-}$. \qed
+
+We can also solved
+
+\begin{equation*}
+    \int x \sin x dx = -x \cos x + \int \cos x dx = - x \cos x + \sin x
+\end{equation*}
+
+where we have set $u = x, v' = \sin x$ and $u' = 1, v = - \cos x$.
+
+\paragraph{Example 167.} This is
+
+\begin{equation*}
+    \int x \cos x dx = x \int x - \int 1 \cdot \sin x dx = x \sin x + \cos x
+\end{equation*}
+
+with $u = x, v' = \cos x$ and $u' = 1, v = \sin x$. \qed
+
+\paragraph{Example 168.} We can solve
+
+\begin{equation*}
+    \int x^3 \ln x dx
+\end{equation*}
+
+using integration by parts: $u = \ln x, v' = x^3$, and therefore $u' = 1/x, v = x^4 / 4$ and therefore
+
+\begin{equation*}
+    \int x^3 \ln x dx = \frac{x^4}{4} \ln x - \int \frac{1}{x} \frac{x^4}{4} dx = \frac{x^4}{4} \ln x - \frac{1}{4} \int x^3 dx = \frac{x^4}{4} \left( \ln x - \frac{1}{4} \right) \qed
+\end{equation*}
+
+\paragraph{Example 169.} We have
+
+\begin{align*}
+    \int \sin x \ln (\cos x ) dx &= - \ln (\cos x) \cdot \cos x - \int \frac{\sin x}{\cos x} \cos x dx \\&= - \cos x \ln(\cos x) - \int \sin x dx = \cos x \left( 1 - \ln(\cos x) \right) \qed
+\end{align*}
+
+where we have set $u = \ln(\cos x), v' = \sin x$ and therefore $u' - \sin x \frac{1}{\cos x}, v = - \cos x$.
+
+The other option is to observe that $u = \cos x$ and $dx = - du / \sin x$ and therefore
+
+\begin{align*}
+    \int \sin x \ln (\cos x ) dx &= - \int \sin x \ln u \frac{du}{\sin x} = -\int \ln u du \\ &= - u \ln u + u = \cos x \left(1 - \ln(\cos x) \right) \qed
+\end{align*}
+
+Of course, we can use this in some other crazy integrals, like
+
+\begin{equation*}
+    \int x^3 \ln x ^4 dx = \int x^3 \ln u \frac{du}{4x^3} = \frac{1}{4} \int \ln u du = \cdots = \frac{x^4}{4} \left( \ln x^4 - 1 \right) \qed
+\end{equation*}
+
+where we have used $u = x^4 \rightarrow dx = du/ (4x^3)$.
+
+\paragraph{Example 170.} We integrate
+
+\begin{equation*}
+    3 \int x^3 \sqrt{4 - x^2} dx = 3 \int x^2 \cdot x \sqrt{4-x^2} dx = 3 \left( u v - \int u' v \right)
+\end{equation*}
+
+The split of the integrand comes from ChatGPT (and from the observation that $x \sqrt{4-x^2}$ is "inner derivative of something" times "something"). So we have $u = x^2$ and $v' = x \sqrt{4-x^2}$ from which we get $u' = 2x$. To obtain $v$, we make a substitution $u = 4 - x^2 \rightarrow dx = -du /(2x)$ and obtain
+
+\begin{equation*}
+    \int x \sqrt{4-x^2} dx = -\int x u^{1/2} \frac{du}{2x} = - \frac{1}{3} u^{3/2} = - \frac{1}{3} (4 - x^2)^{3/2}
+\end{equation*}
+
+Inserting this back into our integral, we obtain
+
+\begin{equation*}
+    = -x^2 (4-x^2)^{\frac{3}{2}} - 3 \int 2x \frac{-1}{3} (4-x^2)^{\frac{3}{2}} dx = -x^2 (4-x^2)^{\frac{3}{2}} + 2 \int x (4-x^2)^{\frac{3}{2}} dx
+\end{equation*}
+
+The fun thing is that we make the same substitution again; $u = 4 - x^2$ and this (again) allows solving the integral,
+
+\begin{equation*}
+    = -x^2 (4-x^2)^{\frac{3}{2}} - 2 \int x u^{\frac{3}{2}} \frac{du}{2x} = -x^2 (4-x^2)^{\frac{3}{2}} - \int u^{\frac{3}{2}} du = -x^2 (4-x^2)^{\frac{3}{2}} - \frac{2}{5}(4-x^2)^{\frac{5}{2}} \qed
+\end{equation*}
+
 
 
 %%% Local Variables:
