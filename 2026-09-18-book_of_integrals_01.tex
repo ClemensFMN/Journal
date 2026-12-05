@@ -841,6 +841,20 @@ The fun thing is that we make the same substitution again; $u = 4 - x^2$ and thi
     = -x^2 (4-x^2)^{\frac{3}{2}} - 2 \int x u^{\frac{3}{2}} \frac{du}{2x} = -x^2 (4-x^2)^{\frac{3}{2}} - \int u^{\frac{3}{2}} du = -x^2 (4-x^2)^{\frac{3}{2}} - \frac{2}{5}(4-x^2)^{\frac{5}{2}} \qed
 \end{equation*}
 
+\paragraph{Example 171.} We extend the $x \sin x$ integral a bit to
+
+\begin{equation*}
+    \int x^2 \sin x dx
+\end{equation*}
+
+We start as with the original problem, $u = x^2, v' = \sin x$ and obtain $u' = 2x, v = -\cos x$. Using integration by parts, we obtain
+
+\begin{align*}
+    \int x^2 \sin x dx &= - x^2 \cos x + \int 2x \cos x dx = -x^2 \cos x + 2 \left(x \sin x + cos x \right) \\ &= -x^2 \cos x + 2x \sin x + 2 \cos x \qed
+\end{align*}
+
+
+
 
 
 %%% Local Variables:
