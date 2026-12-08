@@ -853,8 +853,25 @@ We start as with the original problem, $u = x^2, v' = \sin x$ and obtain $u' = 2
     \int x^2 \sin x dx &= - x^2 \cos x + \int 2x \cos x dx = -x^2 \cos x + 2 \left(x \sin x + cos x \right) \\ &= -x^2 \cos x + 2x \sin x + 2 \cos x \qed
 \end{align*}
 
+Integration by parts can also be used to solve integrals when there are not two factors; we basically sneak in a "1" as second factor. This allows to solve several integrals.
 
+\begin{equation*}
+    \int \arcsin x dx = \int 1 \cdot \arcsin x dx
+\end{equation*}
 
+We set $u' = 1, v = \arcsin x$ and from this follows $u = x, v' = \frac{1}{\sqrt{1 - x^2}}$ and the integral becomes
+
+\begin{equation*}
+    \int \arcsin x dx = x \arcsin x - \int \frac{x}{\sqrt{1 - x^2}} dx
+\end{equation*}
+
+Substituting $u = 1-x^2$, we get $dx = du/(-2x)$ and we continue as
+
+\begin{equation*}
+    \cdots = x \arcsin x + \frac{1}{2} \int u^{-1/2}du = x \arcsin x + u^{1/2} = x \arcsin x + \sqrt{1-x^2}
+\end{equation*}
+
+The interesting things is that the partial integration sneaked in the extra $x$ which allowed integration of the $\int u v'$ integral.
 
 
 %%% Local Variables:
