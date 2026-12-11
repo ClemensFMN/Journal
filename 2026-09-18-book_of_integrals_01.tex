@@ -855,6 +855,8 @@ We start as with the original problem, $u = x^2, v' = \sin x$ and obtain $u' = 2
 
 Integration by parts can also be used to solve integrals when there are not two factors; we basically sneak in a "1" as second factor. This allows to solve several integrals.
 
+\paragraph{Example 176.} We have
+
 \begin{equation*}
     \int \arcsin x dx = \int 1 \cdot \arcsin x dx
 \end{equation*}
@@ -868,11 +870,42 @@ We set $u' = 1, v = \arcsin x$ and from this follows $u = x, v' = \frac{1}{\sqrt
 Substituting $u = 1-x^2$, we get $dx = du/(-2x)$ and we continue as
 
 \begin{equation*}
-    \cdots = x \arcsin x + \frac{1}{2} \int u^{-1/2}du = x \arcsin x + u^{1/2} = x \arcsin x + \sqrt{1-x^2}
+    \cdots = x \arcsin x + \frac{1}{2} \int u^{-1/2}du = x \arcsin x + u^{1/2} = x \arcsin x + \sqrt{1-x^2} \qed
 \end{equation*}
 
 The interesting things is that the partial integration sneaked in the extra $x$ which allowed integration of the $\int u v'$ integral.
 
+\paragraph{Example 178.}  In a similar spirit, we can solve
+
+\begin{equation*}
+    \int \arctan x dx = \int 1 \cdot \arctan x dx
+\end{equation*}
+
+With $u' = 1, v = \arctan x$, we obtain $u = x, v' = \frac{1}{1 + x^2}$ and partial integration yields
+
+\begin{equation}
+    \cdots = x \arctan x - \int \frac{x}{1 + x^2} dx = x \arctan x - \frac{1}{2} \int \frac{du}{u} = x \arctan x - \frac{1}{2} \ln(1 + x^2) \qed
+\end{equation}
+
+where we have used the substitution $u = 1 + x^2$ and $dx = du/2x$ (which again becomes possible only due to partial integration).
+
+\paragraph{Example 180.} We want to integrate
+
+\begin{equation*}
+    \int \ln(x^2 + 1) dx = x \ln(x^2 + 1) - \int \frac{2x^2}{x^2 + 1} dx
+\end{equation*}
+
+We have set $u' = 1, v = \ln(x^2+1)$ and $u = x, v' = \frac{2x}{x^2+1}$. We observe that the integrand can be divided adn rewritten as
+
+\begin{equation*}
+    \frac{x^2}{x^2 + 1} = 1 - \frac{1}{x^2+1}
+\end{equation*}
+
+Inserting this into the integral (and taking care not to lose the factor 2), we obtain
+
+\begin{equation*}
+    \cdots = x \ln(x^2 + 1) - 2 \int 1 - \frac{1}{x^2+1} = x \ln(x^2 + 1) - 2 + 2 \arctan x \qed
+\end{equation*}
 
 %%% Local Variables:
 %%% mode: latex
