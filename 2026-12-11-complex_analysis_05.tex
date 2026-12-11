@@ -1,0 +1,21 @@
+\DiaryEntry{Complex Analysis (Power and Laurent Series)}{2026-12-11}{Complex Analysis}
+
+Not sure of below belongs here as this entry should be about power series and Laurent series (cf \cite{gamelin2003complex}, Chapter 5 + 6)
+
+\subsection{Singularities}
+
+When a function has a singular point, it is not analytic at this point.
+
+
+\paragraph{Example $1/z$.} As an example for a singularity, we consider the function $1/z$ which is singular at $z=0$. We want to integrate along the unit circle. We can parametrize this with $z = e^{j t}, t \in [0, 2 \pi]$ and obtain $dz/dt = j e^{j t}$. The integral then becomes
+
+\bee
+I = \int_{t=0}^{2 \pi} \frac{1}{z} j e^{j t} dt = \int_{t=0}^{2 \pi} e^{- j z} j e^{j t} dt = \int_{t=0}^{2 \pi} j  dt = 2 \pi j
+\eee
+
+We see that the closed integral is \emph{not} equal zero which is due to the singularity at $z=0$.
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "journal"
+%%% End:

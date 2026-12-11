@@ -239,19 +239,91 @@ We have "solved" the integral using the following Maxima commands
 
 \qed
 
+\subsection{Cauchy's Theorem}
 
-\subsection{Singularities}
+The book \cite{gamelin2003complex} starts with line integrals and Green's theorem. Based on these, Cauchy's theorem can be proved. We are skipping this here and so we need to state Cauchy's theorem without proof.
 
-When a function has a singular point, it is not analytic at this point.
+\begin{theorem}
+Let $D$ be a bounded domain with piecewise smooth boundary. If $f(z)$ is an analytic function on $D$ that extends smoothly to $\partial D$, then
+
+\begin{equation*}
+    \int_{\partial D} f(z) dz = 0
+\end{equation*}
+    
+\end{theorem}
+An example for this theorem is given in the "Closed Curve Example" above.
 
 
-\paragraph{Example $1/z$.} As an example for a singularity, we consider the function $1/z$ which is singular at $z=0$. We want to integrate along the unit circle. We can parametrize this with $z = e^{j t}, t \in [0, 2 \pi]$ and obtain $dz/dt = j e^{j t}$. The integral then becomes
 
-\bee
-I = \int_{t=0}^{2 \pi} \frac{1}{z} j e^{j t} dt = \int_{t=0}^{2 \pi} e^{- j z} j e^{j t} dt = \int_{t=0}^{2 \pi} j  dt = 2 \pi j
-\eee
+\subsection{Cauchy Integral Formula}
 
-We see that the closed integral is \emph{not} equal zero which is due to the singularity at $z=0$.
+\begin{theorem}
+   
+Let $D$ be a bounded domain with piecewise smooth boundary. If $f(z)$ is analytic on $D$, and $f(z)$ extends smoothly to the boundary of $D$, then
+
+\begin{equation*}
+    f(z) = \frac{1}{2 \pi j} \int_{\partial D} \frac{f(w)}{w-z} dw, \quad z \in D
+\end{equation*}
+
+\end{theorem}
+
+The proof uses a domain $D_\epsilon$ which is punched at the point of non-analyticity; ie $D_\epsilon = D \setminus \{|w-z| \leq \epsilon\}$. The boundary $\partial D_\epsilon$ of this domain is the union of $D$ and the circle centered at $z$ with radius $\epsilon$, oriented clockwise. The function $\frac{f(w)}{w-z}$ is analytic on $D_\epsilon$, therefore
+
+\begin{equation*}
+    \int_{\partial D_\epsilon} \frac{f(w)}{w-z} dw = 0
+\end{equation*}
+
+We can rewrite the integral as sum of two parts
+
+\begin{equation*}
+    \int_{\partial D_\epsilon} \frac{f(w)}{w-z} dw = \int_{\partial D} \frac{f(w)}{w-z} dw + \int_{|w-z| = \epsilon} \frac{f(w)}{w-z} dw = 0
+\end{equation*}
+
+and we obtain
+
+\begin{equation*}
+    \int_{\partial D} \frac{f(w)}{w-z} dw = \int_{|w-z| = \epsilon} \frac{f(w)}{w-z} dw
+\end{equation*}
+
+where we need to change the orientation of the circle to counter-clockwise. This is achieved by parameterizing the circle as $w = z + \epsilon e^{j \theta}, \theta=0\ldots 2\pi$ and $dw = j \epsilon e^{j \theta} d \theta$ which allows usto rewrite the right integral, so that the above expression becomes
+
+\begin{equation*}
+    \int_{\theta=0}^{2 \pi} \frac{f(z + \epsilon e^{j \theta})}{ \epsilon e^{j \theta} } j \epsilon e^{j \theta} d \theta = \int_{\partial D} \frac{f(w)}{w-z} dw
+\end{equation*}
+
+Simplifying things and dividing by $2 \pi$ yields
+
+\begin{equation*}
+    \int_{\theta=0}^{2 \pi} f(z + \epsilon e^{j \theta}) \frac{d \theta}{2\pi}  = \frac{1}{2\pi j} \int_{\partial D} \frac{f(w)}{w-z} dw
+\end{equation*}
+
+By the mean value property of harmonic functions, the integral on the left-hand side coincides with $f(z)$, and the Cauchy Integral formula is established.
+
+The intuition behind the mean value property is that the integral on the left is the average value of $f(w)$ on the circle centered at $z$ of radius $\epsilon$. Since $f(w)$ is continuous at $z$, these averages tend to $f(z)$ as $\epsilon \rightarrow 0$. \qed
+
+We can differentiate under the integral wrt to $z$ and obtain
+
+\begin{equation*}
+    f'(z) = \frac{1}{2 \pi j} \int_{\partial D} \frac{d}{dz}\frac{f(w)}{w-z} dw = \frac{1}{2 \pi j} \int_{\partial D} f(w) \frac{d}{dz} \frac{1}{w-z} dw = \frac{1}{2 \pi j} \int_{\partial D} \frac{f(w)}{(w-z)^2} dw
+\end{equation*}
+
+Using the fact that 
+
+\begin{equation*}
+    \frac{d^m}{dz^m} \frac{1}{w-z} = \frac{m!}{(w-z)^{m+1}}
+\end{equation*}
+
+we can extend this to the $m$-th derivative,
+
+\begin{equation*}
+    f^{(m)}(z) = \frac{m!}{2 \pi j} \int_{\partial D} \frac{f(w)}{(w-z)^{m+1}} dw
+\end{equation*}
+
+Again, we have skipped some technicalities; these would have allowed to prove the following theorem.
+
+\begin{theorem}
+    If $f(z)$ is analytic on a domain $D$, then $f(z)$ is infinitely differentiable, and the successive complex derivatives $f'(z), f''(z), \ldots$ are all analytic on $D$.
+\end{theorem}
 
 %%% Local Variables:
 %%% mode: latex
