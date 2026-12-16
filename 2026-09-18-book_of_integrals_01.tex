@@ -895,7 +895,7 @@ where we have used the substitution $u = 1 + x^2$ and $dx = du/2x$ (which again 
     \int \ln(x^2 + 1) dx = x \ln(x^2 + 1) - \int \frac{2x^2}{x^2 + 1} dx
 \end{equation*}
 
-We have set $u' = 1, v = \ln(x^2+1)$ and $u = x, v' = \frac{2x}{x^2+1}$. We observe that the integrand can be divided adn rewritten as
+We have set $u' = 1, v = \ln(x^2+1)$ and $u = x, v' = \frac{2x}{x^2+1}$. We observe that the integrand can be divided and rewritten as
 
 \begin{equation*}
     \frac{x^2}{x^2 + 1} = 1 - \frac{1}{x^2+1}
@@ -904,8 +904,205 @@ We have set $u' = 1, v = \ln(x^2+1)$ and $u = x, v' = \frac{2x}{x^2+1}$. We obse
 Inserting this into the integral (and taking care not to lose the factor 2), we obtain
 
 \begin{equation*}
-    \cdots = x \ln(x^2 + 1) - 2 \int 1 - \frac{1}{x^2+1} = x \ln(x^2 + 1) - 2 + 2 \arctan x \qed
+    \cdots = x \ln(x^2 + 1) - 2 \int 1 - \frac{1}{x^2+1} = x \ln(x^2 + 1) - 2x + 2 \arctan x \qed
 \end{equation*}
+
+
+\paragraph{Example 188.} We want to integrate
+
+\begin{equation*}
+    \int e^x \cos x dx
+\end{equation*}
+
+According to the results from before, we use partial integration with $u=\cos x, v'= e^x$ from which follows $u' = -\sin x, v = e^x$. We therefore obtain,
+
+\begin{equation*}
+    \int e^x \cos x dx = e^x \cos x + \int e^x \sin x dx
+\end{equation*}
+
+It looks as if we haven't achieved much; nevertheless, we try the same approach again; $u = \sin x, v' = e^x$, we have $u' = \cos x, v = e^x$ and we get
+
+\begin{equation*}
+    \int e^x \cos x dx = e^x \cos x + \int e^x \sin x dx = e^x \cos x + e^x \sin x - \int e^x \cos x dx
+\end{equation*}
+
+We see that the required integral appears on both sides; we can solve for it and finally obtain
+
+\begin{equation*}
+    \int e^x \cos x dx = \frac{1}{2} \left( e^x \cos x + e^x \sin x \right) \qed
+\end{equation*}
+
+\paragraph{Example 189.} We can spice things up a bit with
+
+\begin{equation*}
+    \int e^{2x} \cos x dx
+\end{equation*}
+
+However, the principle stays the same; we set $u=\sin x, v' = e^{2x}$, get $u' = \cos x, v = \frac{1}{2} e^{2x}$ and obtain
+
+\begin{equation*}
+    \int e^{2x} \cos x dx = \frac{1}{2} \sin x e^{2x} - \frac{1}{2} \int \cos x e^{2x} dx
+\end{equation*}
+
+Applying the same trick as before, we arrive at
+
+\begin{equation*}
+    \int e^{2x} \cos x dx = \frac{2}{5} e^{2x} \left( \sin x - \frac{1}{2} \cos x \right) \qed
+\end{equation*}
+
+\subsection{Tic-tac-toe Method}
+
+In the above examples, we applied partial integration twice to obtain the required integral at the right side. A slightly different trick is to apply partial integration repeatedly until one factor vanishes. 
+
+As example we consider
+
+\begin{equation*}
+    \int x^2 \sin x dx
+\end{equation*}
+
+We start with $u=x^2, v' = \sin x$, we have $u' = 2x, v = -\cos x$ and obtain
+
+\begin{equation*}
+    \int x^2 \sin x dx = -x^2 \cos x + \int 2x \cos x dx
+\end{equation*}
+
+We next set $u = 2x, v' = \cos x$, get $u' = 2, v = -\sin x$ and arrive at
+
+\begin{equation*}
+    \int x^2 \sin x dx = -x^2 \cos x + \int 2x \cos x dx = -x^2 \cos x - 2x \sin x + \int 2 \sin x dx
+\end{equation*}
+
+We can solve the last integral by hand, but let's stick to the scheme and set $u = 2, v' = \sin x$, get $u' = 0, v = \cos x$ and obtain
+
+\begin{align*}
+    \int x^2 \sin x dx &= -x^2 \cos x + \int 2x \cos x dx = -x^2 \cos x - 2x \sin x + \int 2 \sin x dx \\ &= -x^2 \cos x - 2x \sin + 2 \cos x  - \int 0 \cos x dx = -x^2 \cos x - 2x \sin + 2 \cos x
+\end{align*}
+
+We can "formalize" this approach by writing the derivatives / integrals into a table: In the first row, we write $u$ and $v'$ from the partial integral, and a $+$ in the rightmost column. The left column contains the derivatives of the row above(eg $(x^2)' = 2x$), the middle column contains the integral of the row above (eg $\int \sin x dx = - \cos x$). The rightmost column contains $+-$ in an alternating manner.
+
+\begin{equation*}
+  \begin{array}{|c|c|c|} \hline
+    x^2 &   \sin x & + \\ \hline
+    2x  & - \cos x & - \\ \hline
+    2   & - \sin x & + \\ \hline
+    0   &   \cos x & - \\ \hline
+  \end{array}
+\end{equation*}
+
+To obtain the integral, we take the derivative from the left column and multiply it with the integral \emph{on the row below}; the rightmost column yields the sign. Applying these rules, we obtain
+
+\begin{equation*}
+    \int x^2 \sin x dx = x^2 (-\cos x) - 2x (- \sin x) + 2 \cos x =  - x^2 \cos x + 2x \sin x + 2 \cos x \qed
+\end{equation*}
+
+This allows to tackle all kinds of polynomial $\times$ trigonometric function; for example
+
+\begin{equation*}
+    \int x^2 \cos x dx
+\end{equation*}
+
+Writing down our table yields
+
+\begin{equation*}
+  \begin{array}{|c|c|c|} \hline
+    x^2 &   \cos x & + \\ \hline
+    2x  &   \sin x & - \\ \hline
+    2   & - \cos x & + \\ \hline
+    0   & - \sin x & - \\ \hline
+  \end{array}
+\end{equation*}
+
+and from this we read off
+
+\begin{equation*}
+    \int x^2 \cos x dx = x^2 \sin x + 2x \cos x - 2 \sin x \qed
+\end{equation*}
+
+Also slightly more complex integrals become feasible, like
+
+\begin{equation*}
+    \int x^3 \cos 2x dx
+\end{equation*}
+
+Our table yields
+
+\begin{equation*}
+  \begin{array}{|c|c|c|} \hline
+    x^3  &  \cos 2x             & + \\ \hline
+    3x^2 & \frac{1}{2} \sin 2x  & - \\ \hline
+    6x   & -\frac{1}{4} \cos 2x & + \\ \hline
+    6    & -\frac{1}{8} \sin 2x & - \\ \hline
+    0    &  \frac{1}{16} \cos 2x& - \\ \hline
+  \end{array}
+\end{equation*}
+
+and the integral is
+
+\begin{equation*}
+    \int x^2 \cos x dx = \frac{1}{2} x^3 \sin 2x + \frac{3}{4} x^2 \cos 2x - \frac{3}{4} x \sin 2x - \frac{3}{8} \cos 2x \qed
+\end{equation*}
+
+We can also user other functions besides trigonometric ones; for example, consider
+
+\begin{equation*}
+    \int x^2 \ln x dx
+\end{equation*}
+
+Our table becomes
+
+\begin{equation*}
+  \begin{array}{|c|c|c|} \hline
+    x^2 &   \ln x & + \\ \hline
+    2x  & x \ln x - x   x & - \\ \hline
+    2   & \frac{x^2 \ln x}{2} - \frac{3x^2}{4} & + \\ \hline
+    0   & \frac{x^3 \ln x}{6} - \frac{11x^3}{36} & - \\ \hline
+  \end{array}
+\end{equation*}
+
+This yields the following result
+
+\begin{align*}
+    \int x^2 \ln x dx &= x^2 (x \ln x - x) - 2x \left( \frac{x^2 \ln x}{2} - \frac{3x^2}{4} \right) + 2 \left( \frac{x^3 \ln x}{6} - \frac{11x^3}{36} \right) \\ &= \cdots = \frac{x^3 \ln x}{3} - \frac{x^3}{9} \qed
+\end{align*}
+
+
+
+\subsection{Powers of Trigonometric Functions}
+
+We consider integrals of the form
+
+\begin{equation*}
+    \int \sin^{m} x \cdot \cos^{n} x dx
+\end{equation*}
+
+If $m$ or $n$ is odd, then split a $\sin$ or $\cos$ from the odd power, substitute, and integrate the polynomial in $u$.
+
+Example:
+
+\begin{equation*}
+    \int \sin^3 x \cdot \cos^2 x dx = \int \sin x \cdot \sin^2 x \cdot \cos^2 x dx
+\end{equation*}
+
+With $u = \cos x \rightarrow dx = - du / \sin x$, we obtain
+
+\begin{align*}
+    \int \sin x \cdot \sin^2 x \cdot \cos^2 x dx &= -\int \sin x (1 - u^2) u^2 \frac{du}{\sin x} = -\int (1 - u^2) u^2 du \\ &= \cdots = \frac{\cos^5 x}{5} - \frac{\cos^3 x}{3} \qed
+\end{align*}
+
+\todo{Add some more examples}
+
+In the case that $m, n$ are both even, we need to convert the power into a double angle using
+
+\begin{equation*}
+    \sin^2 x = \frac{1}{2} \left( 1 - \cos 2x \right) \quad \cos^2 x = \frac{1}{2} \left(1 + \cos 2x \right)
+\end{equation*}
+
+We can therefore solve the integral as follows
+
+\begin{align*}
+    \int \sin^4 x dx &= \int \left[ \frac{1}{2} \left( 1 - \cos 2x \right) \right]^2 dx = \int \frac{1}{4} \left( 1 - 2 \cos 2x + \cos^2 2x \right) dx \\ &= \frac{1}{4} \int 1 - 2 \cos 2x + \frac{1}{2} \left(1 + \cos 4x \right) dx = \cdots = \frac{3}{8}x - \frac{1}{4} \sin 2x + \frac{1}{32} \sin 4x \qed
+\end{align*}
+
 
 %%% Local Variables:
 %%% mode: latex
