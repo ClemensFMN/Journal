@@ -1190,6 +1190,14 @@ We could calculate the second derivative to find out that $x=0$ is not a minimum
 \end{figure}
 
 
+\subsection{Infinite Number of Primes}
+
+The initial assumption is that every number can be expressed as product of primes. The standard proof to show that there is an infinite number of primes is via contradiction: Suppose there are only $N$ primes, $p_1, \ldots, p_N$. We multiply them together, add one, and obtain $Z = p_1 \cdot p_2 \cdots p_N + 1$. By its construction, $Z$ can not be divided by any of the $N$ primes; eg $Z / p_1 = p_2 \cdot p_3 \cdots p_N + \frac{1}{p_1}$.
+
+So we have constructed a number out of all primes, which is not divisible by the primes. Therefore, one of the initial assumptions must be wrong: Either (i) \emph{not} every number can be expressed as product of primes, or (ii) the assumption about the finite number of primes is be wrong. We "know" assumption (i) to be true (this is \emph{not} proven here), so assumption (ii) must be wrong.
+
+As an example, we start with the primes $2, 3$: This gives $Z = 2 \cdot 3 + 1 = 7$ which is not divisible by $2$ or $3$. In fact, $7$ is a prime itself which contradicts the assumption that $2, 3$ are all primes.
+
 
 
 %%% Local Variables:
